@@ -7,38 +7,20 @@
 .blog-reach-frame {position:absolute;left:-8%;top:-6%;width:116%;height:112%;max-width:none;pointer-events:none}
 .blog-reach figcaption {margin-top:22px;font:500 16px/20px Manrope,sans-serif}
 </style><style>.footer-up{position:absolute;top:16px;right:16px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;color:#ffdbe2;text-decoration:none;font:26px/1 Arial,sans-serif}.footer-up:hover,.footer-up:focus-visible{background:#ffdbe2;color:#75162e}</style><style id="site-entrance-styles">
-.final-booking { display:flex; align-items:center; gap:9px; color:#ffdbe2; }
-#desktop .final-booking { align-self:center; margin-left:auto; margin-right:115px; }
-.final-booking-arrow { width:82px; height:auto; flex:none; }
-.final-booking-button {
-  border:0; border-radius:5px; background:#ffdbe2; color:#75162e;
-  padding:10px 18px; font:600 16px/20px Manrope,sans-serif; cursor:pointer;
-}
-.final-booking-button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
-#mobile .final-booking { margin-top:-20px; }
-#mobile .final-booking-arrow { width:60px; }
-[data-story-count] { font-variant-numeric:tabular-nums; }
-@media (prefers-reduced-motion:no-preference) {
-  [data-story-hero-note] p { --ink-delay: 160ms; }
-  [data-story-reach] .blog-reach-frame { animation: marker-settle 750ms ease-out; }
-  [data-story-reach] .blog-reach-frame path {
-    animation: marker-line 690ms cubic-bezier(.36,.02,.45,.95) both;
+@media (prefers-reduced-motion: no-preference) {
+  [data-entrance="pending"]:not(:focus-within) { opacity: 0; }
+
+  .blog-reach[data-frame-visible] .blog-reach-frame {
+    animation: reach-frame-orbit 4.8s cubic-bezier(.45,0,.24,1);
   }
-  [data-story-reach] .blog-reach-frame path + path { animation-delay: 75ms; }
-  [data-story-final] .final-booking-arrow path { animation: marker-line 570ms ease-out both; }
-  [data-story-final] .final-booking-button { animation: booking-pulse 530ms ease-in-out 560ms; }
+  .blog-reach-frame { transform-origin: center; }
 }
-@keyframes marker-line {
-  from { stroke-dasharray:1; stroke-dashoffset:1; }
-  to { stroke-dasharray:1; stroke-dashoffset:0; }
-}
-@keyframes marker-settle {
-  0%, 74%, 100% { translate:0 0; rotate:0deg; }
-  88% { translate:4px -3px; rotate:1.9deg; }
-}
-@keyframes booking-pulse {
-  0%, 100% { scale:1; }
-  48% { scale:1.09; }
+@keyframes reach-frame-orbit {
+  0% { opacity: .25; transform: translate(-12px, 11px) rotate(-8deg) scale(.86); }
+  24% { opacity: 1; transform: translate(10px, -12px) rotate(6deg) scale(1.09); }
+  52% { transform: translate(12px, 8px) rotate(-4deg) scale(1.045); }
+  77% { transform: translate(-8px, -7px) rotate(3deg) scale(1.025); }
+  100% { transform: none; }
 }
 </style>
 <style id="handwritten-motion-styles">
@@ -598,13 +580,7 @@
             <p class="font--Manrope-SemiBold-158 font-semibold leading--38px-160 relative shrink-0 text--42px-161 tracking---1px-162" data-node-id="32:5">180 тысяч</p>
             <p class="font--Manrope-Medium-95 font-medium leading--20px-100 relative shrink-0 text--16px-98 text-balance text-center tracking---0-5px-99" data-node-id="32:7">Подписчиков на всех площадках</p>
           </div>
-          <figure class="blog-reach"><div class="blog-reach-screen"><img class="blog-reach-photo" width="2048" height="2048" loading="lazy" src="assets/blog/reach.webp" alt="Профили Василины: 165,1 тыс. подписчиков в TikTok и 19,2 тыс. в Instagram."><svg class="blog-reach-frame" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="571" height="327" viewBox="0 0 571 327" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g>
-<path pathLength="1" d="M102.439 8.18319C102.439 15.0273 108.959 22.6447 119.658 24.6507C128.332 26.2769 141.239 25.8517 144.704 19.8219C146.704 16.3411 149.521 13.0096 153.118 10.1642C155.503 8.27816 157.032 0.939024 157.032 3.3544C157.032 9.30991 164.69 12.9261 171.511 16.8503C178.602 20.929 188.036 22.9859 197.537 22.6696C206.463 22.3722 216.378 10.4451 221.213 6.51169C223.306 4.80901 223.214 2.58286 225.322 1.24954C225.925 0.868683 225.341 5.9817 226.104 7.06885C233.122 17.0588 250.599 22.6696 267.099 22.6696C280.954 22.6696 281.781 17.3466 288.134 11.0309C290.526 8.65221 296.156 -1.33594 296.156 4.84018C296.156 12.1268 307.824 14.6374 316.409 17.6551C327.416 21.5244 340.029 17.365 345.465 11.7738C348.052 9.11609 354.271 0.0972583 354.271 5.95451C354.271 11.4365 367.693 19.9425 375.307 22.0505C385.858 24.9716 399.154 25.4502 406.124 19.0789C409.422 16.0657 411.863 12.9671 414.93 9.91661C415.477 9.37211 417.669 3.29522 417.669 6.51169C417.669 21.229 454.515 32.1941 472.264 21.5552C477.042 18.6902 481.296 14.5293 486.45 12.0833C490.483 10.169 490.618 7.34395 493.788 5.0878C493.902 5.00642 491.781 8.68474 490.753 9.8547C487.405 13.6695 492.888 17.1651 497.016 19.4504C509.792 26.5245 524.119 26.0126 540.065 26.0126C547.403 26.0126 553.549 23.6813 560.316 22.4219C561.896 22.128 567.924 20.8045 568.828 19.9457C570.562 18.2993 563.653 22.2517 560.708 22.9172C548.946 25.575 541.629 28.6051 536.443 36.1035C528.924 46.9786 532.429 52.9539 548.38 59.4427C551.697 60.7916 565.3 63.1697 563.741 66.624C562.446 69.49 548.342 68.1702 545.249 68.6051C530.807 70.6359 526.627 80.9182 531.356 89.4679C533.428 93.2115 538.961 98.7265 544.467 100.673C548.22 102.001 559.443 101.845 556.403 103.769C552.999 105.923 544.374 104.476 540.162 105.688C533.203 107.689 528.583 109.179 524.312 113.426C517.048 120.649 525.659 131.113 537.52 132.989C545.115 134.19 552.73 135.345 560.316 136.58C572.178 138.509 557.285 139.305 553.273 139.923C537.554 142.342 529.961 150.768 532.237 160.847C533.767 167.623 549.623 170.876 558.554 170.876" stroke-width="2.00667" stroke-linecap="round" stroke="#FFDBE2"/>
-<path pathLength="1" d="M559.618 171.904C542.434 171.904 522.642 193.08 522.642 202.762C522.642 212.602 531.711 216.626 543.772 221.538C546.899 222.812 561.853 225.54 552.184 227.425C544.999 228.825 537.874 227.408 531.055 230.399C521.788 234.463 521.948 246.539 527.24 252.211C534.304 259.786 550.945 264.459 562.945 268.26C571.597 271 565.558 272.287 558.249 272.287C542.042 272.287 515.962 278.665 525.38 292.302C530.518 299.741 546.975 309.668 557.859 313.803C578.928 321.811 504.833 294.261 485.763 304.075C481.995 306.014 468.171 317.173 468.057 315.787C467.441 308.39 468.23 304.96 458.372 299.675C441.928 290.861 418.637 299.574 407.797 308.475C402.158 313.106 397.213 317.32 392.733 322.479C384.811 331.603 383.119 319.45 378.452 313.866C373.108 307.472 363.168 304.054 351.941 303.579C338.935 303.03 335.251 305.919 327.192 311.325C323.549 313.768 320.509 316.666 318.388 319.691C317.643 320.753 316.627 323.068 316.627 320.806C316.627 316.009 315.002 311.852 310.954 307.731C304.154 300.81 290.935 294.595 277.888 294.595C267.439 294.595 249.404 302.741 243.651 308.041C242.433 309.164 236.842 320.165 235.727 316.283C233.84 309.708 231.933 302.008 219.391 300.419C193.661 297.159 175.623 303.817 164.415 318.017C163.102 319.681 160.886 321.408 159.915 323.099C155.283 331.168 138.86 311.667 132.133 309.094C123.613 305.837 105.21 305.478 96.6236 308.537C90.6188 310.677 84.677 315.485 79.7981 318.576C71.118 324.073 78.6243 321.67 78.9176 316.654C79.8251 301.135 28.3022 304.523 16.6045 309.652C8.26255 313.31 9.80318 313.189 17.1915 309.094C24.4256 305.085 29.1189 303.012 33.1365 297.445C43.6885 282.824 18.3844 277.232 4.18106 271.233C2.01701 270.321 9.52627 271.212 11.909 270.553C16.7419 269.213 21.2227 267.238 25.2128 265.099C30.3176 262.364 42.3196 250.759 33.1365 246.881C30.0701 245.586 11.0286 238.097 11.0286 235.729C11.0286 234.599 19.4865 233.478 20.4197 233.249C26.9396 231.653 30.7912 230.029 35.8756 227.115C42.3524 223.403 51.7762 219.084 48.8861 212.677C48.1217 210.983 43.9576 210.238 41.8428 209.703C34.6279 207.875 26.8334 202.36 21.2021 198.921C12.714 193.736 20.4574 194.215 28.2454 191.3C35.24 188.681 65.9729 178.616 55.2446 171.409C48.08 166.595 41.1621 159.229 30.9844 157.157C27.344 156.416 5.7179 153.625 12.8873 150.093C22.786 145.216 32.4068 138.194 40.8647 132.371C48.8129 126.898 48.2625 122.921 41.5494 117.252C36.8164 113.254 31.1403 109.997 24.3326 108.081C22.825 107.656 11.7997 103.347 14.7459 102.814C23.8105 101.173 43.2593 98.2919 43.7015 90.7307C44.2152 81.943 40.1601 78.4538 32.2563 71.5216C29.1435 68.7915 25.0181 67.1998 20.7131 65.3251C19.6013 64.8409 10.9431 60.5259 11.3221 60.4298C20.6146 58.0754 24.4908 57.3002 28.8323 50.5774C34.132 42.3715 35.6535 24.1671 23.4522 17.9839C21.5385 17.0142 28.771 20.6848 29.615 21.8878C32.4954 25.993 53.5813 24.6761 59.5488 24.6761C76.3936 24.6761 88.4186 17.7633 101.808 13.5226" stroke-width="2.00667" stroke-linecap="round" stroke="#FFDBE2"/>
-</g>
-</svg>
-</div><figcaption>Охват</figcaption></figure>
+          <figure class="blog-reach"><div class="blog-reach-screen"><img class="blog-reach-photo" width="2048" height="2048" loading="lazy" src="assets/blog/reach.webp" alt="Профили Василины: 165,1 тыс. подписчиков в TikTok и 19,2 тыс. в Instagram."><img class="blog-reach-frame" src="assets/imgVector23.svg" alt=""></div><figcaption>Охват</figcaption></figure>
           <div class="absolute bg--ffdbe2-236 content-stretch flex items-center justify-center left--60px-361 overflow-clip px--38px-223 py--16px-415 rounded--5px-116 top--452px-416 w--320px-389" data-node-id="34:28" data-name="button">
             <p class="word-break-break-word-78 font--Manrope-SemiBold-158 font-semibold leading--20px-100 relative shrink-0 text--75162e-82 text--16px-98 text-balance text-center tracking---0-5px-99 whitespace-pre" data-node-id="34:29">Обсудить  рекламу</p>
           </div>
@@ -863,7 +839,7 @@
               </div>
             </a>
           </div>
-          <img class="footer-wordmark" src="assets/footer-desktop.svg" alt="С душой. От сердца. За деньги."><div class="final-booking"><svg class="final-booking-arrow" viewBox="0 0 94 37" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 30C17 9 44 3 62 12c12 5 17 10 28 11M76 11l14 12-17 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button class="final-booking-button" type="button">Заказать съёмку</button></div>
+          <img class="footer-wordmark" src="assets/footer-desktop.svg" alt="С душой. От сердца. За деньги.">
           <div class="word-break-break-word-78 font--Manrope-Medium-95 font-medium leading--0-88 relative shrink-0 text--8px-483 text-right text-white w--140px-485" data-node-id="43:194">
             <p class="leading--10px-486 mb-0">Telegram</p>
             <p class="leading--10px-486">*Meta признана экстремистской организацией и запрещена в РФ</p>
@@ -1374,13 +1350,7 @@
               </div>
             </div>
           </div>
-          <figure class="blog-reach"><div class="blog-reach-screen"><img class="blog-reach-photo" width="2048" height="2048" loading="lazy" src="assets/blog/reach.webp" alt="Профили Василины: 165,1 тыс. подписчиков в TikTok и 19,2 тыс. в Instagram."><svg class="blog-reach-frame" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="339" height="309" viewBox="0 0 339 309" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g>
-<path pathLength="1" d="M60.8166 7.73318C60.8166 14.2011 64.6877 21.3998 71.0396 23.2955C76.1897 24.8324 83.8523 24.4305 85.9096 18.7321C87.0972 15.4427 88.7691 12.2943 90.9049 9.60533C92.3206 7.82292 93.2283 0.887188 93.2283 3.1698C93.2283 8.79796 97.7749 12.2154 101.825 15.9239C106.035 19.7784 111.635 21.7223 117.276 21.4233C122.575 21.1423 128.462 9.87074 131.333 6.15355C132.575 4.54445 132.521 2.44067 133.772 1.18064C134.13 0.820714 133.784 5.65269 134.236 6.68009C138.403 16.1209 148.779 21.4233 158.575 21.4233C166.801 21.4233 167.292 16.3929 171.063 10.4244C172.483 8.17642 175.826 -1.26273 175.826 4.57392C175.826 11.46 182.753 13.8326 187.85 16.6844C194.385 20.3411 201.873 16.4103 205.101 11.1265C206.636 8.6148 210.329 0.0916907 210.329 5.627C210.329 10.8077 218.297 18.8461 222.818 20.8382C229.082 23.5988 236.976 24.0511 241.114 18.03C243.072 15.1824 244.521 12.2542 246.342 9.37132C246.667 8.85675 247.968 3.11388 247.968 6.15355C247.968 20.0619 269.843 30.4243 280.381 20.3702C283.217 17.6627 285.743 13.7305 288.803 11.4189C291.197 9.60981 291.278 6.94007 293.159 4.80793C293.227 4.73102 291.968 8.20716 291.358 9.31281C289.37 12.918 292.625 16.2214 295.076 18.3811C302.661 25.0664 311.167 24.5826 320.634 24.5826C324.99 24.5826 328.64 22.3794 332.657 21.1892C333.595 20.9115 337.174 19.6607 337.71 18.8492C338.74 17.2933 334.638 21.0284 332.89 21.6573C325.907 24.169 321.563 27.0326 318.484 34.1188C314.02 44.3962 316.101 50.043 325.571 56.1752C327.54 57.4499 335.616 59.6973 334.69 62.9617C333.922 65.6702 325.548 64.4229 323.712 64.8339C315.138 66.7531 312.656 76.4702 315.464 84.5501C316.694 88.0878 319.979 93.2998 323.248 95.1394C325.476 96.3938 332.139 96.2465 330.334 98.0647C328.313 100.1 323.192 98.7333 320.692 99.8783C316.56 101.77 313.817 103.178 311.281 107.191C306.969 114.018 312.081 123.906 319.123 125.679C323.633 126.814 328.153 127.905 332.657 129.072C339.7 130.896 330.858 131.648 328.476 132.232C319.144 134.518 314.635 142.481 315.986 152.006C316.895 158.409 326.309 161.483 331.611 161.483" stroke-width="2.00667" stroke-linecap="round" stroke="#FFDBE2"/>
-<path pathLength="1" d="M332.243 162.448C322.041 162.448 310.29 182.458 310.29 191.607C310.29 200.904 315.674 204.707 322.835 209.348C324.692 210.552 333.57 213.13 327.829 214.911C323.564 216.234 319.333 214.894 315.285 217.721C309.783 221.561 309.878 232.971 313.02 238.331C317.214 245.489 327.094 249.905 334.218 253.495C339.355 256.085 335.769 257.301 331.43 257.301C321.808 257.301 306.324 263.328 311.916 276.213C314.966 283.242 324.737 292.622 331.198 296.53C343.707 304.097 299.717 278.064 288.395 287.338C286.158 289.17 277.951 299.714 277.883 298.404C277.518 291.415 277.986 288.174 272.134 283.181C262.371 274.852 248.543 283.085 242.107 291.495C238.76 295.872 235.824 299.853 233.164 304.728C228.461 313.349 227.456 301.866 224.685 296.59C221.513 290.548 215.611 287.318 208.946 286.869C201.224 286.351 199.037 289.08 194.253 294.189C192.089 296.496 190.285 299.235 189.026 302.093C188.583 303.097 187.98 305.284 187.98 303.147C187.98 298.614 187.015 294.686 184.612 290.792C180.575 284.253 172.727 278.38 164.981 278.38C158.778 278.38 148.07 286.077 144.654 291.085C143.931 292.147 140.612 302.542 139.95 298.873C138.83 292.661 137.697 285.385 130.252 283.883C114.976 280.803 104.267 287.094 97.6124 300.511C96.8328 302.084 95.5172 303.715 94.9409 305.313C92.1908 312.938 82.4407 294.512 78.447 292.08C73.3888 289.002 62.4629 288.663 57.3651 291.554C53.8001 293.576 50.2725 298.119 47.3759 301.039C42.2226 306.234 46.6791 303.964 46.8532 299.224C47.392 284.559 16.803 287.761 9.85821 292.607C4.9056 296.064 5.82027 295.95 10.2067 292.08C14.5015 288.292 17.2879 286.333 19.6732 281.073C25.9378 267.258 10.9149 261.973 2.48244 256.306C1.19765 255.443 5.65586 256.286 7.07051 255.662C9.93974 254.396 12.6 252.53 14.9689 250.51C17.9996 247.924 25.1251 236.959 19.6732 233.295C17.8526 232.071 6.54781 224.995 6.54781 222.757C6.54781 221.689 11.5692 220.63 12.1232 220.414C15.9941 218.906 18.2807 217.371 21.2993 214.618C25.1446 211.11 30.7395 207.03 29.0236 200.975C28.5698 199.375 26.0976 198.671 24.8421 198.165C20.5586 196.438 15.9311 191.227 12.5878 187.977C7.54843 183.078 12.1456 183.53 16.7693 180.776C20.922 178.301 39.1679 168.791 32.7986 161.981C28.545 157.432 24.4379 150.472 18.3955 148.514C16.2342 147.813 3.39485 145.177 7.65128 141.839C13.5281 137.231 19.2399 130.595 24.2613 125.093C28.9802 119.922 28.6534 116.164 24.6678 110.807C21.8579 107.03 18.488 103.952 14.4463 102.141C13.5513 101.74 7.00559 97.6684 8.75474 97.1645C14.1363 95.6143 25.683 92.8918 25.9455 85.7471C26.2505 77.4436 23.843 74.1466 19.1506 67.5963C17.3025 65.0166 14.8533 63.5127 12.2975 61.7412C11.6374 61.2836 6.49704 57.2064 6.72205 57.1156C12.239 54.8909 14.5402 54.1584 17.1178 47.806C20.2642 40.0522 21.1675 22.8507 13.9236 17.0082C12.7875 16.0919 17.0813 19.5603 17.5824 20.697C19.2926 24.576 31.8111 23.3317 35.354 23.3317C45.3547 23.3317 52.4939 16.7997 60.4432 12.7926" stroke-width="2.00667" stroke-linecap="round" stroke="#FFDBE2"/>
-</g>
-</svg>
-</div><figcaption>Охват</figcaption></figure>
+          <figure class="blog-reach"><div class="blog-reach-screen"><img class="blog-reach-photo" width="2048" height="2048" loading="lazy" src="assets/blog/reach.webp" alt="Профили Василины: 165,1 тыс. подписчиков в TikTok и 19,2 тыс. в Instagram."><img class="blog-reach-frame" src="assets/mobileimgVector23.svg" alt=""></div><figcaption>Охват</figcaption></figure>
         </div>
       </div>
       <div class="bg--f8f6f4-0 content-stretch flex flex-col gap--32px-633 items-start overflow-clip pb--50px-593 pt--16px-594 px--16px-513 relative shrink-0 w--375px-531" data-node-id="150:30" data-name="Как проходит работа — 375">
@@ -1607,7 +1577,7 @@
               </div>
             </a>
           </div>
-          <img class="footer-wordmark" src="assets/footer-mobile.svg" alt="С душой. От сердца. За деньги."><div class="final-booking"><svg class="final-booking-arrow" viewBox="0 0 94 37" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 30C17 9 44 3 62 12c12 5 17 10 28 11M76 11l14 12-17 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button class="final-booking-button" type="button">Заказать съёмку</button></div>
+          <img class="footer-wordmark" src="assets/footer-mobile.svg" alt="С душой. От сердца. За деньги.">
           <div class="word-break-break-word-78 font--Manrope-Medium-95 font-medium leading--0-88 relative shrink-0 text--8px-483 text-center text-white w-full" data-node-id="150:264">
             <p class="leading--10px-486 mb-0">Telegram</p>
             <p class="leading--10px-486">*Meta признана экстремистской организацией и запрещена в РФ</p>
@@ -2822,126 +2792,110 @@
 })();
 </script><script id="site-entrance">
 (() => {
-  const layouts = [
-    {hero:'2:10', title:'2:17', note:'2:902', intro:'2:20', reel:'2:14', portfolio:'2:138',
-     preview:'16:161', links:['2:158','2:161','2:170'], reach:'27:166', count:'32:5', services:'26:77', footer:'44:3'},
-    {hero:'68:33', title:'68:42', note:'68:43', intro:'68:40', reel:'68:38', portfolio:'69:169',
-     preview:'69:171', links:['69:181','69:184','69:187'], reach:'141:1000', count:'141:1014', services:'71:268', footer:'150:247'}
-  ];
-  const byId = id => document.querySelector('[data-node-id="' + id + '"]');
-  const booking = document.querySelectorAll('.final-booking-button');
-  booking.forEach(button => button.addEventListener('click', contact));
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const easing = 'cubic-bezier(.24,.72,.24,1)';
+  const blocks = [...document.querySelectorAll('#desktop [data-name], #mobile [data-name]')]
+    .filter(element => /^(?:\d+ bloc|footer)(?: — .+)?$/i.test(element.dataset.name));
+  const heroGroups = [
+    ['2:14', '2:20', '2:17', '2:902'],
+    ['68:39', '68:38']
+  ];
+  const heroes = [blocks[0], blocks.find(block => block.closest('#mobile'))];
+  const reelIds = new Set(['2:14', '68:38']);
+  const blockOrder = new Map(
+    ['#desktop', '#mobile'].flatMap(layout =>
+      blocks.filter(block => block.closest(layout)).map((block, index) => [block, index])
+    )
+  );
+  const settle = 'cubic-bezier(.19,1,.28,1)';
+  const openFrame = 'inset(0 0 0 0 round 0px)';
+  const entrances = [
+    {clipPath: 'inset(17% 72% 17% 0 round 24px)', translate: '-5vw 0', scale: '.95'},
+    {clipPath: 'inset(13% 0 13% 72% round 24px)', translate: '5vw 0', scale: '.95'},
+    {clipPath: 'inset(28% 7% 26% 7% round 28px)', translate: '0 54px', scale: '.92'}
+  ];
+  const frames = document.querySelectorAll('.blog-reach');
+  const played = new WeakSet();
   const running = new Set();
-  const jobs = new Map();
-  const once = new WeakSet();
-  const open = 'inset(0 round 0px)';
-  const strip = 'inset(48% 0 round 8px)';
-  const rise = [{opacity:0,translate:'0 28px'}, {opacity:1,translate:'0 0'}];
-  const titles = [{clipPath:'inset(100% 0 0)',translate:'0 26px',opacity:0}, {clipPath:open,translate:'0 0',opacity:1}];
-  const frame = [{clipPath:strip,opacity:.65}, {clipPath:open,opacity:1}];
+  const activeByElement = new WeakMap();
 
-  function play(element, keyframes, duration, delay = 0) {
-    if (!element || preference.matches || element.matches(':focus-within')) return;
-    const animation = element.animate(keyframes, {duration,delay,easing,fill:'backwards'});
+  function play(element, keyframes, timing) {
+    const animation = element.animate(keyframes, timing);
     running.add(animation);
+    activeByElement.set(element, animation);
     animation.finished.then(() => running.delete(animation), () => running.delete(animation));
   }
-  function countUp(element) {
-    const original = element.textContent;
-    const match = original.trim().match(/^(\d+)(.*)$/);
-    if (!match) return;
-    const final = Number(match[1]);
-    const display = document.createElement('span');
-    display.setAttribute('aria-hidden','true');
-    const label = document.createElement('span');
-    label.textContent = original;
-    Object.assign(label.style,{position:'absolute',width:'1px',height:'1px',overflow:'hidden',clipPath:'inset(50%)'});
-    element.dataset.storyCount = '';
-    element.replaceChildren(label,display);
-    const start = performance.now();
-    function tick(now) {
-      const elapsed = Math.min(1,(now-start)/650);
-      const n = Math.round(final * (1-(1-elapsed)**3));
-      display.textContent = n + match[2];
-      if (elapsed < 1 && !preference.matches) requestAnimationFrame(tick);
-      else element.textContent = original;
-    }
-    tick(start);
-  }
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting && !once.has(entry.target));
-    visible.sort((a,b) => a.boundingClientRect.left - b.boundingClientRect.left);
-    let nextService = 0;
-    for (const {target} of visible) {
-      if (preference.matches) return;
-      once.add(target);
-      observer.unobserve(target);
-      const job = jobs.get(target);
-      job.run(job.service ? nextService++ * 80 : 0);
-    }
-  }, {threshold:0});
-  function add(element, run, service = false) {
-    if (element) jobs.set(element,{run,service});
-  }
 
-  for (const layout of layouts) {
-    const hero = byId(layout.hero);
-    const note = byId(layout.note);
-    const lettering = note?.querySelector('p');
-    if (lettering) lettering.dataset.storyLettering = '';
-    add(hero, () => {
-      byId(layout.title)?.querySelectorAll('p').forEach((line,index) => play(line,titles,580,index * 80));
-      play(byId(layout.intro),rise,480,80);
-      play(byId(layout.reel),frame,690);
-      const color = lettering && getComputedStyle(lettering).color;
-      play(lettering, [
-        {clipPath:'inset(0 100% 0 0)',color:'transparent',webkitTextStrokeColor:color,webkitTextStrokeWidth:'.65px'},
-        {clipPath:open,color:'transparent',webkitTextStrokeColor:color,webkitTextStrokeWidth:'.65px',offset:.72},
-        {clipPath:open,color,webkitTextStrokeColor:color,webkitTextStrokeWidth:'0px'}
-      ],650,600);
-      const star = hero.querySelector('.header-instagram p, .header-instagram span, .hero-flower, .flower');
-      play(star,[{rotate:'-55deg',scale:'.74'},{rotate:'14deg',scale:'1.1',offset:.72},{rotate:'0deg',scale:'1'}],500,690);
-    });
-    const section = byId(layout.portfolio);
-    add(section, () => {
-      play(byId(layout.preview),frame,740);
-      section.querySelectorAll('a[href*="/portfolio/"]').forEach((link,index) => play(link,rise,560,120 + index * 80));
-    });
-    add(byId(layout.reach)?.querySelector('.blog-reach'), () => {
-      const reach = byId(layout.reach);
-      reach.dataset.storyReach = '';
-      countUp(byId(layout.count));
-    });
-    byId(layout.services)?.querySelectorAll('.service-card').forEach(card => add(card, delay => {
-      play(card,rise,570,delay);
-      play(card.querySelector('.service-preview'),frame,620,delay+80);
-    },true));
-    const footer = byId(layout.footer);
-    add(footer, () => { footer.dataset.storyFinal = ''; });
-  }
+  const entranceObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting || preference.matches || played.has(target)) continue;
+      entranceObserver.unobserve(target);
+      played.add(target);
+      delete target.dataset.entrance;
 
-  document.querySelectorAll('#desktop [data-name],#mobile [data-name]').forEach(block => {
-    if (!/^(?:\d+ bloc|footer)(?: — .+)?$/i.test(block.dataset.name)) return;
-    const excluded = layouts.some(layout =>
-      [layout.hero,layout.portfolio,layout.reach,layout.services,layout.footer].includes(block.dataset.nodeId)
-    );
-    if (!excluded) add(block, () => play(block,rise,640));
-  });
-  function syncMotion() {
-    observer.disconnect();
-    for (const animation of running) animation.cancel();
-    if (!preference.matches) {
-      for (const element of jobs.keys()) {
-        if (!once.has(element)) observer.observe(element);
+      const heroIndex = heroes.indexOf(target);
+      if (heroIndex !== -1) {
+        heroGroups[heroIndex].forEach((id, index) => {
+          const element = target.querySelector('[data-node-id="' + id + '"]');
+          if (!element) return;
+          const isReel = reelIds.has(id);
+          const opening = isReel
+            ? {opacity: .3, clipPath: 'inset(38% 5% 38% 5% round 24px)', scale: '.89'}
+            : {opacity: 0, clipPath: 'inset(0 0 100% 0)', translate: '0 42px'};
+          play(element, [opening, {opacity: 1, clipPath: openFrame, translate: '0 0', scale: '1'}], {
+            duration: isReel ? 1320 : 940,
+            delay: isReel ? 45 : 160 + index * 125,
+            easing: settle,
+            fill: 'backwards'
+          });
+        });
+        continue;
       }
+
+      const order = blockOrder.get(target);
+      play(target, [
+        {...entrances[(order - 1) % entrances.length], opacity: .28},
+        {clipPath: openFrame, translate: '0 0', scale: '1', opacity: 1}
+      ], {duration: 1180, easing: settle});
+    }
+  }, {threshold: 0});
+
+  const frameObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      target.toggleAttribute('data-frame-visible', isIntersecting && !preference.matches);
+    }
+  }, {threshold: .25});
+
+  function updateMotion() {
+    entranceObserver.disconnect();
+    frameObserver.disconnect();
+    for (const animation of running) animation.cancel();
+    for (const block of blocks) {
+      delete block.dataset.entrance;
+      if (preference.matches || played.has(block)) continue;
+      if (!heroes.includes(block)) block.dataset.entrance = 'pending';
+      entranceObserver.observe(block);
+    }
+    for (const frame of frames) {
+      frame.removeAttribute('data-frame-visible');
+      if (!preference.matches) frameObserver.observe(frame);
     }
   }
-  preference.addEventListener('change',syncMotion);
-  syncMotion();
+
+  document.addEventListener('focusin', event => {
+    for (let element = event.target; element; element = element.parentElement) {
+      activeByElement.get(element)?.cancel();
+    }
+    const block = event.target.closest('[data-entrance="pending"]');
+    if (!block) return;
+    delete block.dataset.entrance;
+    entranceObserver.unobserve(block);
+    played.add(block);
+  });
+
+  preference.addEventListener('change', updateMotion);
+  updateMotion();
 })();
 </script><script id="handwritten-motion">
 (() => {
@@ -2959,7 +2913,7 @@
     if (seen.has(element)) return;
     seen.add(element);
     element.dataset.inkMotion = type;
-    element.style.setProperty('--ink-delay', ((element.closest('.service-card') ? 570 : 0) + (index % 5) * 80) + 'ms');
+    element.style.setProperty('--ink-delay', (index % 5) * 70 + 'ms');
     observer.observe(element);
   }
 
@@ -2971,7 +2925,7 @@
       else if (accentAsset.test(asset) || image.classList.contains('flower')) register(image, 'accent', index);
     });
     root.querySelectorAll('.font--Neucha-Regular-79').forEach((text, index) => {
-      if (!text.matches('[data-story-lettering]') && !text.closest('a, button, [role="button"]')) register(text, 'text', index);
+      if (!text.closest('a, button, [role="button"]')) register(text, 'text', index);
     });
   }
 
