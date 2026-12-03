@@ -22,7 +22,48 @@
   77% { transform: translate(-8px, -7px) rotate(3deg) scale(1.025); }
   100% { transform: none; }
 }
-</style></head><body id="page-top"><main><article id="desktop"><div class="bg--f8f6f4-0 content-stretch flex flex-col items-start relative size-full" data-node-id="2:9" data-name="ВАСИЛИНА ВИДЕОГРАФ">
+</style>
+<style id="handwritten-motion-styles">
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ink-visible][data-ink-motion="line"] {
+      animation: ink-draw 1.65s cubic-bezier(.22,.75,.22,1) var(--ink-delay, 0ms) both;
+    }
+    [data-ink-visible][data-ink-motion="accent"],
+    [data-ink-visible][data-ink-motion="arrow"]::before,
+    [data-ink-visible][data-ink-motion="arrow"]::after,
+    dialog[open].navigation-dialog nav button::after,
+    dialog[open] .contact-options a::after {
+      animation: ink-bounce 2.45s ease-out var(--ink-delay, 0ms) both;
+    }
+    [data-ink-visible][data-ink-motion="text"] {
+      animation: ink-lettering 1.45s cubic-bezier(.22,.78,.26,1) var(--ink-delay, 0ms) both;
+    }
+    [data-ink-visible][data-ink-motion="arrow"]::after { animation-delay: 180ms; }
+    [data-ink-motion] { transform-origin: center; }
+    [data-ink-motion="line"] { transform-origin: left center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flower { animation: none; }
+  }
+  @keyframes ink-draw {
+    0% { clip-path: inset(0 100% 0 0); translate: -5px 0; }
+    58% { clip-path: inset(0 0 0 0); translate: 3px -3px; rotate: -1.5deg; }
+    100% { clip-path: inset(0 0 0 0); translate: 0 0; rotate: 0deg; }
+  }
+  @keyframes ink-bounce {
+    0% { opacity: .14; translate: -9px 10px; rotate: -13deg; scale: .78; }
+    23% { opacity: 1; translate: 6px -9px; rotate: 8deg; scale: 1.14; }
+    49% { translate: -4px 3px; rotate: -6deg; scale: .97; }
+    73% { translate: 2px -4px; rotate: 3deg; scale: 1.05; }
+    100% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+  }
+  @keyframes ink-lettering {
+    0% { opacity: .15; clip-path: inset(0 100% 0 0); translate: -14px 8px; rotate: -4deg; }
+    66% { opacity: 1; clip-path: inset(0 0 0 0); translate: 3px -3px; rotate: 1.5deg; }
+    100% { opacity: 1; clip-path: inset(0 0 0 0); translate: 0 0; rotate: 0deg; }
+  }
+</style>
+</head><body id="page-top"><main><article id="desktop"><div class="bg--f8f6f4-0 content-stretch flex flex-col items-start relative size-full" data-node-id="2:9" data-name="ВАСИЛИНА ВИДЕОГРАФ">
       <div class="bg--f8f6f4-0 h--781px-7 overflow-clip relative shrink-0 w-full" data-node-id="2:10" data-name="1 BLOC">
         <div class="absolute left--40px-35 rounded--20px-36 top--24px-37 w--1456px-38" data-node-id="2:12">
 <img alt="" class="hero-flower flower" src="assets/hero-flower-1.png" style="left:1097px;top:-24px;width:151px;height:92px">
@@ -2856,4 +2897,56 @@
   preference.addEventListener('change', updateMotion);
   updateMotion();
 })();
-</script></body></html>
+</script><script id="handwritten-motion">
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const lineAsset = /^(?:img1|mobileimg1|(?:mobile)?imgVector(?:1|19)|(?:detailsimg|serviceMobileimg)Vector(?:3|9|11))\.svg$/i;
+  const accentAsset = /^(?:(?:mobile)?imgVector(?:[0789]|1[012345678]|2[0124])?|imgUnion|img|img[23]|mobileimg|mobileimg[23456]|portfolio-mobile-(?:accent|event|heart)|(?:detailsimg|serviceMobileimg)Vector\d*|ad-(?:mobile-)?note|service-location)\.svg$/i;
+  const seen = new WeakSet();
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting, intersectionRatio} of entries) {
+      target.toggleAttribute('data-ink-visible', isIntersecting && intersectionRatio >= .12);
+    }
+  }, {threshold: .12});
+
+  function register(element, type, index) {
+    if (seen.has(element)) return;
+    seen.add(element);
+    element.dataset.inkMotion = type;
+    element.style.setProperty('--ink-delay', (index % 5) * 70 + 'ms');
+    observer.observe(element);
+  }
+
+  function scan(root) {
+    root.querySelectorAll('img[src]').forEach((image, index) => {
+      if (image.matches('.blog-reach-frame, .menu-flower')) return;
+      const asset = image.getAttribute('src').split('/').pop();
+      if (lineAsset.test(asset)) register(image, 'line', index);
+      else if (accentAsset.test(asset) || image.classList.contains('flower')) register(image, 'accent', index);
+    });
+    root.querySelectorAll('.font--Neucha-Regular-79').forEach((text, index) => {
+      if (!text.closest('a, button, [role="button"]')) register(text, 'text', index);
+    });
+  }
+
+  scan(document);
+  const portfolio = document.querySelector('#desktop [data-node-id="2:140"]');
+  if (portfolio) register(portfolio, 'arrow', 0);
+  const dialog = document.querySelector('#site-dialog');
+  if (dialog) {
+    new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.removedNodes) {
+          if (!(node instanceof Element) || node.isConnected) continue;
+          for (const element of node.querySelectorAll('[data-ink-motion]')) {
+            observer.unobserve(element);
+            seen.delete(element);
+          }
+        }
+      }
+      scan(dialog);
+    }).observe(dialog, {childList: true, subtree: true});
+  }
+})();
+</script>
+</body></html>
