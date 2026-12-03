@@ -8,30 +8,6 @@ const media = document.querySelector("#wedding-media, #advertising-media, #event
 const items = media ? Array.from(media, el => el.dataset.title || (el.tagName === "VIDEO" ? "Юрий и Дарья" : "Фото")) : ['Фото','Видео','Фото','Фото','Видео','Фото','Видео','Фото','Фото','Видео'];
 let active = document.body.classList.contains('events') ? 2 : 3;
 
-const galleryMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const swipeLayout = matchMedia('(max-width:767px), (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:540px)');
-const openedPreviews = new WeakSet();
-let galleryOpened = false;
-
-function revealPreviews() {
-  if (galleryMotion.matches || !Element.prototype.animate) return;
-  const slides = Array.from(rail.children);
-  const opening = swipeLayout.matches
-    ? [slides[active]]
-    : galleryOpened ? [] : slides.slice(Math.max(active - 2, 0), active + 3);
-  galleryOpened = true;
-  opening.forEach((slide, position) => {
-    const preview = slide?.querySelector('.frame > :is(img, video)');
-    if (!preview || openedPreviews.has(preview)) return;
-    openedPreviews.add(preview);
-    preview.animate([
-      {clipPath: 'inset(48% 0 round 5px)', opacity: .7},
-      {clipPath: 'inset(0 0 round 5px)', opacity: 1}
-    ], {duration: 620, delay: swipeLayout.matches ? 0 : position * 80,
-      easing: 'cubic-bezier(.22,.72,.24,1)', fill: 'backwards'});
-  });
-}
-
 function select(index) {
   active = Math.max(0, Math.min(items.length - 1, index));
   rail.style.setProperty('--rail-shift', (-active * 100/items.length)+'%');
@@ -49,7 +25,6 @@ function select(index) {
   caption.textContent = items[active]+' · '+(active+1)+' из '+items.length;
   prev.disabled = active===0;
   next.disabled = active===items.length-1;
-  revealPreviews();
 }
 
 function enableFilmFullscreen(video, frame, index) {
