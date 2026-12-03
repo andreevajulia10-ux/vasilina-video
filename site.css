@@ -286,3 +286,27 @@ dialog:has(.review-full) { padding:42px 10px 10px; }
 .review-pages .review-preview img { object-fit:contain; }
 .review-paging { display:flex; align-items:center; justify-content:center; gap:12px; background:#f8f6f4; color:#75162e; font:500 14px/1 Manrope,sans-serif; }
 .review-paging button { width:44px; height:44px; font-size:26px; color:inherit; cursor:pointer; }
+
+#desktop [data-node-id="2:75"] [data-node-id="10:110"],
+#desktop [data-node-id="2:75"] [data-node-id="8:70"] {
+  background-color: #75162e;
+}
+#desktop [data-node-id="2:75"] [data-node-id="2:88"] {
+  background-color: #abc7f1;
+}
+#desktop [data-node-id="2:75"] [data-node-id="10:138"] {
+  background-color: rgb(255 219 226 / 32%);
+}
+#desktop [data-node-id="2:75"] [data-node-id="10:111"],
+#desktop [data-node-id="2:75"] [data-node-id="10:113"],
+#desktop [data-node-id="2:75"] [data-node-id="10:136"] {
+  color: #fff;
+}
+#desktop [data-node-id="2:75"] [data-node-id="6:14"],
+#desktop [data-node-id="2:75"] [data-node-id="2:94"],
+#desktop [data-node-id="2:75"] [data-node-id="8:65"] {
+  color: #75162e;
+}
+#desktop [data-node-id="2:75"] [data-node-id="10:130"] .font--Neucha-Regular-79 {
+  color: #fff;
+}
