@@ -35,9 +35,6 @@
     dialog[open] .contact-options a::after {
       animation: ink-bounce 2.45s ease-out var(--ink-delay, 0ms) both;
     }
-    [data-ink-visible][data-ink-motion="text"] {
-      animation: ink-lettering 1.45s cubic-bezier(.22,.78,.26,1) var(--ink-delay, 0ms) both;
-    }
     [data-ink-visible][data-ink-motion="arrow"]::after { animation-delay: 180ms; }
     [data-ink-motion] { transform-origin: center; }
     [data-ink-motion="line"] { transform-origin: left center; }
@@ -56,11 +53,6 @@
     49% { translate: -4px 3px; rotate: -6deg; scale: .97; }
     73% { translate: 2px -4px; rotate: 3deg; scale: 1.05; }
     100% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
-  }
-  @keyframes ink-lettering {
-    0% { opacity: .15; clip-path: inset(0 100% 0 0); translate: -14px 8px; rotate: -4deg; }
-    66% { opacity: 1; clip-path: inset(0 0 0 0); translate: 3px -3px; rotate: 1.5deg; }
-    100% { opacity: 1; clip-path: inset(0 0 0 0); translate: 0 0; rotate: 0deg; }
   }
 </style>
 </head><body id="page-top"><main><article id="desktop"><div class="bg--f8f6f4-0 content-stretch flex flex-col items-start relative size-full" data-node-id="2:9" data-name="ВАСИЛИНА ВИДЕОГРАФ">
@@ -2798,8 +2790,8 @@
   const blocks = [...document.querySelectorAll('#desktop [data-name], #mobile [data-name]')]
     .filter(element => /^(?:\d+ bloc|footer)(?: — .+)?$/i.test(element.dataset.name));
   const heroGroups = [
-    ['2:14', '2:20', '2:17', '2:902'],
-    ['68:39', '68:38']
+    ['2:14', '2:20', '2:17'],
+    ['68:40', '68:42', '68:38']
   ];
   const heroes = [blocks[0], blocks.find(block => block.closest('#mobile'))];
   const reelIds = new Set(['2:14', '68:38']);
@@ -2901,7 +2893,7 @@
 (() => {
   if (!('IntersectionObserver' in window)) return;
   const lineAsset = /^(?:img1|mobileimg1|(?:mobile)?imgVector(?:1|19)|(?:detailsimg|serviceMobileimg)Vector(?:3|9|11))\.svg$/i;
-  const accentAsset = /^(?:(?:mobile)?imgVector(?:[0789]|1[012345678]|2[0124])?|imgUnion|img|img[23]|mobileimg|mobileimg[23456]|portfolio-mobile-(?:accent|event|heart)|(?:detailsimg|serviceMobileimg)Vector\d*|ad-(?:mobile-)?note|service-location)\.svg$/i;
+  const accentAsset = /^(?:(?:mobile)?imgVector(?:[0789]|1[012345678]|2[0124])?|imgUnion|img|img[23]|mobileimg|mobileimg[23456]|portfolio-mobile-(?:accent|event|heart)|(?:detailsimg|serviceMobileimg)Vector\d*)\.svg$/i;
   const seen = new WeakSet();
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting, intersectionRatio} of entries) {
@@ -2919,13 +2911,10 @@
 
   function scan(root) {
     root.querySelectorAll('img[src]').forEach((image, index) => {
-      if (image.matches('.blog-reach-frame, .menu-flower')) return;
+      if (image.matches('.blog-reach-frame, .flower')) return;
       const asset = image.getAttribute('src').split('/').pop();
       if (lineAsset.test(asset)) register(image, 'line', index);
-      else if (accentAsset.test(asset) || image.classList.contains('flower')) register(image, 'accent', index);
-    });
-    root.querySelectorAll('.font--Neucha-Regular-79').forEach((text, index) => {
-      if (!text.closest('a, button, [role="button"]')) register(text, 'text', index);
+      else if (accentAsset.test(asset)) register(image, 'accent', index);
     });
   }
 
