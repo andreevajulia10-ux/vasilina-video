@@ -8,20 +8,19 @@
 .blog-reach figcaption {margin-top:22px;font:500 16px/20px Manrope,sans-serif}
 </style><style>.footer-up{position:absolute;top:16px;right:16px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;color:#ffdbe2;text-decoration:none;font:26px/1 Arial,sans-serif}.footer-up:hover,.footer-up:focus-visible{background:#ffdbe2;color:#75162e}</style><style id="site-entrance-styles">
 @media (prefers-reduced-motion: no-preference) {
-  [data-entrance="pending"]:not(:focus-within) {
-    opacity: 0;
-  }
+  [data-entrance="pending"]:not(:focus-within) { opacity: 0; }
+
   .blog-reach[data-frame-visible] .blog-reach-frame {
-    animation: reach-frame-sway 4.6s ease-in-out;
+    animation: reach-frame-orbit 4.8s cubic-bezier(.45,0,.24,1);
   }
-  .blog-reach-frame {
-    transform-origin: 50% 50%;
-  }
+  .blog-reach-frame { transform-origin: center; }
 }
-@keyframes reach-frame-sway {
-  0%, 100% { transform: none; }
-  26% { transform: translate(4px, -6px) rotate(2deg) scale(1.025); }
-  67% { transform: translate(-4px, 3px) rotate(-1.6deg) scale(1.012); }
+@keyframes reach-frame-orbit {
+  0% { opacity: .25; transform: translate(-12px, 11px) rotate(-8deg) scale(.86); }
+  24% { opacity: 1; transform: translate(10px, -12px) rotate(6deg) scale(1.09); }
+  52% { transform: translate(12px, 8px) rotate(-4deg) scale(1.045); }
+  77% { transform: translate(-8px, -7px) rotate(3deg) scale(1.025); }
+  100% { transform: none; }
 }
 </style></head><body id="page-top"><main><article id="desktop"><div class="bg--f8f6f4-0 content-stretch flex flex-col items-start relative size-full" data-node-id="2:9" data-name="ВАСИЛИНА ВИДЕОГРАФ">
       <div class="bg--f8f6f4-0 h--781px-7 overflow-clip relative shrink-0 w-full" data-node-id="2:10" data-name="1 BLOC">
@@ -2762,13 +2761,28 @@
     ['68:39', '68:38']
   ];
   const heroes = [blocks[0], blocks.find(block => block.closest('#mobile'))];
+  const reelIds = new Set(['2:14', '68:38']);
+  const blockOrder = new Map(
+    ['#desktop', '#mobile'].flatMap(layout =>
+      blocks.filter(block => block.closest(layout)).map((block, index) => [block, index])
+    )
+  );
+  const settle = 'cubic-bezier(.19,1,.28,1)';
+  const openFrame = 'inset(0 0 0 0 round 0px)';
+  const entrances = [
+    {clipPath: 'inset(17% 72% 17% 0 round 24px)', translate: '-5vw 0', scale: '.95'},
+    {clipPath: 'inset(13% 0 13% 72% round 24px)', translate: '5vw 0', scale: '.95'},
+    {clipPath: 'inset(28% 7% 26% 7% round 28px)', translate: '0 54px', scale: '.92'}
+  ];
   const frames = document.querySelectorAll('.blog-reach');
   const played = new WeakSet();
   const running = new Set();
+  const activeByElement = new WeakMap();
 
   function play(element, keyframes, timing) {
     const animation = element.animate(keyframes, timing);
     running.add(animation);
+    activeByElement.set(element, animation);
     animation.finished.then(() => running.delete(animation), () => running.delete(animation));
   }
 
@@ -2784,18 +2798,25 @@
         heroGroups[heroIndex].forEach((id, index) => {
           const element = target.querySelector('[data-node-id="' + id + '"]');
           if (!element) return;
-          play(element, [{opacity: 0, translate: '0 18px'}, {opacity: 1, translate: '0 0'}], {
-            duration: 720, delay: index * 95, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'
+          const isReel = reelIds.has(id);
+          const opening = isReel
+            ? {opacity: .3, clipPath: 'inset(38% 5% 38% 5% round 24px)', scale: '.89'}
+            : {opacity: 0, clipPath: 'inset(0 0 100% 0)', translate: '0 42px'};
+          play(element, [opening, {opacity: 1, clipPath: openFrame, translate: '0 0', scale: '1'}], {
+            duration: isReel ? 1320 : 940,
+            delay: isReel ? 45 : 160 + index * 125,
+            easing: settle,
+            fill: 'backwards'
           });
         });
         continue;
       }
 
+      const order = blockOrder.get(target);
       play(target, [
-        {opacity: 0, translate: '0 34px'},
-        {opacity: 1, translate: '0 -2px', offset: .86},
-        {opacity: 1, translate: '0 0'}
-      ], {duration: 760, easing: 'cubic-bezier(.2,.75,.22,1)'});
+        {...entrances[(order - 1) % entrances.length], opacity: .28},
+        {clipPath: openFrame, translate: '0 0', scale: '1', opacity: 1}
+      ], {duration: 1180, easing: settle});
     }
   }, {threshold: 0});
 
@@ -2822,6 +2843,9 @@
   }
 
   document.addEventListener('focusin', event => {
+    for (let element = event.target; element; element = element.parentElement) {
+      activeByElement.get(element)?.cancel();
+    }
     const block = event.target.closest('[data-entrance="pending"]');
     if (!block) return;
     delete block.dataset.entrance;
