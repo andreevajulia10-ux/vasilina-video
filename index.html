@@ -6,7 +6,24 @@
 .blog-reach-photo {display:block;width:100%;height:auto}
 .blog-reach-frame {position:absolute;left:-8%;top:-6%;width:116%;height:112%;max-width:none;pointer-events:none}
 .blog-reach figcaption {margin-top:22px;font:500 16px/20px Manrope,sans-serif}
-</style><style>.footer-up{position:absolute;top:16px;right:16px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;color:#ffdbe2;text-decoration:none;font:26px/1 Arial,sans-serif}.footer-up:hover,.footer-up:focus-visible{background:#ffdbe2;color:#75162e}</style></head><body id="page-top"><main><article id="desktop"><div class="bg--f8f6f4-0 content-stretch flex flex-col items-start relative size-full" data-node-id="2:9" data-name="ВАСИЛИНА ВИДЕОГРАФ">
+</style><style>.footer-up{position:absolute;top:16px;right:16px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;color:#ffdbe2;text-decoration:none;font:26px/1 Arial,sans-serif}.footer-up:hover,.footer-up:focus-visible{background:#ffdbe2;color:#75162e}</style><style id="site-entrance-styles">
+@media (prefers-reduced-motion: no-preference) {
+  [data-entrance="pending"]:not(:focus-within) {
+    opacity: 0;
+  }
+  .blog-reach[data-frame-visible] .blog-reach-frame {
+    animation: reach-frame-sway 4.6s ease-in-out;
+  }
+  .blog-reach-frame {
+    transform-origin: 50% 50%;
+  }
+}
+@keyframes reach-frame-sway {
+  0%, 100% { transform: none; }
+  26% { transform: translate(4px, -6px) rotate(2deg) scale(1.025); }
+  67% { transform: translate(-4px, 3px) rotate(-1.6deg) scale(1.012); }
+}
+</style></head><body id="page-top"><main><article id="desktop"><div class="bg--f8f6f4-0 content-stretch flex flex-col items-start relative size-full" data-node-id="2:9" data-name="ВАСИЛИНА ВИДЕОГРАФ">
       <div class="bg--f8f6f4-0 h--781px-7 overflow-clip relative shrink-0 w-full" data-node-id="2:10" data-name="1 BLOC">
         <div class="absolute left--40px-35 rounded--20px-36 top--24px-37 w--1456px-38" data-node-id="2:12">
 <img alt="" class="hero-flower flower" src="assets/hero-flower-1.png" style="left:1097px;top:-24px;width:151px;height:92px">
@@ -2732,5 +2749,87 @@
     }
   });
   videos.forEach(video => observer.observe(video));
+})();
+</script><script id="site-entrance">
+(() => {
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+
+  const blocks = [...document.querySelectorAll('#desktop [data-name], #mobile [data-name]')]
+    .filter(element => /^(?:\d+ bloc|footer)(?: — .+)?$/i.test(element.dataset.name));
+  const heroGroups = [
+    ['2:14', '2:20', '2:17', '2:902'],
+    ['68:39', '68:38']
+  ];
+  const heroes = [blocks[0], blocks.find(block => block.closest('#mobile'))];
+  const frames = document.querySelectorAll('.blog-reach');
+  const played = new WeakSet();
+  const running = new Set();
+
+  function play(element, keyframes, timing) {
+    const animation = element.animate(keyframes, timing);
+    running.add(animation);
+    animation.finished.then(() => running.delete(animation), () => running.delete(animation));
+  }
+
+  const entranceObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting || preference.matches || played.has(target)) continue;
+      entranceObserver.unobserve(target);
+      played.add(target);
+      delete target.dataset.entrance;
+
+      const heroIndex = heroes.indexOf(target);
+      if (heroIndex !== -1) {
+        heroGroups[heroIndex].forEach((id, index) => {
+          const element = target.querySelector('[data-node-id="' + id + '"]');
+          if (!element) return;
+          play(element, [{opacity: 0, translate: '0 18px'}, {opacity: 1, translate: '0 0'}], {
+            duration: 720, delay: index * 95, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'
+          });
+        });
+        continue;
+      }
+
+      play(target, [
+        {opacity: 0, translate: '0 34px'},
+        {opacity: 1, translate: '0 -2px', offset: .86},
+        {opacity: 1, translate: '0 0'}
+      ], {duration: 760, easing: 'cubic-bezier(.2,.75,.22,1)'});
+    }
+  }, {threshold: 0});
+
+  const frameObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      target.toggleAttribute('data-frame-visible', isIntersecting && !preference.matches);
+    }
+  }, {threshold: .25});
+
+  function updateMotion() {
+    entranceObserver.disconnect();
+    frameObserver.disconnect();
+    for (const animation of running) animation.cancel();
+    for (const block of blocks) {
+      delete block.dataset.entrance;
+      if (preference.matches || played.has(block)) continue;
+      if (!heroes.includes(block)) block.dataset.entrance = 'pending';
+      entranceObserver.observe(block);
+    }
+    for (const frame of frames) {
+      frame.removeAttribute('data-frame-visible');
+      if (!preference.matches) frameObserver.observe(frame);
+    }
+  }
+
+  document.addEventListener('focusin', event => {
+    const block = event.target.closest('[data-entrance="pending"]');
+    if (!block) return;
+    delete block.dataset.entrance;
+    entranceObserver.unobserve(block);
+    played.add(block);
+  });
+
+  preference.addEventListener('change', updateMotion);
+  updateMotion();
 })();
 </script></body></html>
