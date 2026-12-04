@@ -16,6 +16,14 @@ article>div:first-child{height:auto}
 .track{max-width:100%;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .track>[data-name=Card],.track>[data-name=card]{scroll-snap-align:start}
+#mobile .mobile-service-track {
+  width:100%;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  touch-action:pan-x pan-y pinch-zoom;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+}
 dialog{border:0;border-radius:20px;max-width:94vw;max-height:92dvh;padding:0;background:#f8f6f4;color:#3d101b}
 dialog::backdrop{background:#25081288}
 .close{position:absolute;z-index:5;right:10px;top:10px;border-radius:50%;width:36px;height:36px;background:white;font-size:25px}
