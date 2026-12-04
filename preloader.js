@@ -32,8 +32,11 @@
     pending.signal.addEventListener('abort', finish, { once: true });
   });
 
-  const decodeImage = async image => {
-    if (image.loading === 'lazy') image.loading = 'eager';
+  const decodeImage = async (image, firstScreen) => {
+    if (image.loading === 'lazy') {
+      if (!firstScreen && image.fetchPriority === 'auto') image.fetchPriority = 'low';
+      image.loading = 'eager';
+    }
     if (!image.complete) await settleAfter(image, 'load');
     if (pending.signal.aborted || !image.naturalWidth) return;
     if (typeof image.decode === 'function') {
@@ -45,13 +48,14 @@
     }
   };
 
-  const loadImage = source => {
+  const loadImage = (source, firstScreen) => {
     const absoluteSource = new URL(source, document.baseURI).href;
     if (!imageLoads.has(absoluteSource)) {
       const image = new Image();
       image.decoding = 'async';
+      if (!firstScreen) image.fetchPriority = 'low';
       image.src = absoluteSource;
-      imageLoads.set(absoluteSource, decodeImage(image));
+      imageLoads.set(absoluteSource, decodeImage(image, firstScreen));
     }
     return imageLoads.get(absoluteSource);
   };
@@ -61,20 +65,18 @@
     return settleAfter(video, 'loadeddata');
   };
 
-  const waitForVideo = video => {
+  const waitForVideo = (video, firstScreen) => {
     const poster = video.getAttribute('poster');
     const waits = [];
-    if (poster) waits.push(loadImage(poster));
-    if (video.autoplay || video.matches('[data-autoplay], .service-preview, .blog-phone-video')) {
-      // These previews already start through their own playback handlers.
+    if (poster) waits.push(loadImage(poster, firstScreen));
+    if (firstScreen && video.matches('[data-autoplay], .service-preview, .blog-phone-video')) {
+      // These previews already start when their playback handlers see them.
       waits.push(waitForFirstFrame(video));
     }
     return Promise.allSettled(waits);
   };
 
-  const initialMedia = () => {
-    const candidates = Array.from(document.querySelectorAll('main img, main video, [data-vas-preloader-background]'))
-      .filter(element => !element.closest('.slide.outside') && getComputedStyle(element).visibility === 'visible');
+  const firstScreenMedia = candidates => {
     if (!candidates.length) return Promise.resolve([]);
     if (!('IntersectionObserver' in window)) {
       return Promise.resolve(candidates.filter(element => {
@@ -103,11 +105,11 @@
     });
   };
 
-  const waitForMedia = element => {
-    if (element instanceof HTMLImageElement) return decodeImage(element);
-    if (element instanceof HTMLVideoElement) return waitForVideo(element);
+  const waitForMedia = (element, firstScreen) => {
+    if (element instanceof HTMLImageElement) return decodeImage(element, firstScreen);
+    if (element instanceof HTMLVideoElement) return waitForVideo(element, firstScreen);
     const urls = Array.from(getComputedStyle(element).backgroundImage.matchAll(/url\("(.*?)"\)/g), match => match[1]);
-    return Promise.allSettled(urls.map(loadImage));
+    return Promise.allSettled(urls.map(url => loadImage(url, firstScreen)));
   };
 
   const delay = duration => new Promise(resolve => setTimeout(resolve, duration));
@@ -135,9 +137,17 @@
   const deadline = setTimeout(removeOverlay, Math.max(0, maximumWaitMs - (performance.now() - startedAt)));
 
   const revealWhenReady = async () => {
-    const visible = await initialMedia();
+    const layout = Array.from(main?.children ?? []).find(element => getComputedStyle(element).display !== 'none');
+    const media = Array.from(layout?.querySelectorAll('img, video, [data-vas-preloader-background]') ?? [])
+      .filter(element => element.getClientRects().length && getComputedStyle(element).visibility === 'visible');
+    const visible = new Set(await firstScreenMedia(media));
     if (pending.signal.aborted) return;
-    await Promise.allSettled(visible.map(waitForMedia));
+    const first = media.filter(element => visible.has(element));
+    const rest = media.filter(element => !visible.has(element));
+    await Promise.allSettled([
+      ...first.map(element => waitForMedia(element, true)),
+      ...rest.map(element => waitForMedia(element, false))
+    ]);
     await delay(Math.max(0, minimumDisplayMs - (performance.now() - startedAt)));
     if (!pending.signal.aborted) removeOverlay();
   };
