@@ -270,7 +270,9 @@ dialog:has(.first-film-player) { width:100vw; height:100dvh; max-width:none; max
 #mobile [data-node-id="69:170"] {background:url("assets/mobile-portfolio-bg.webp") center / cover}
 #mobile [data-node-id="69:171"] {height:400px;background:linear-gradient(transparent, rgb(0 0 0 / 60%) 76%),url("assets/portfolio-camera.webp") center / cover}
 #mobile [data-node-id="69:177"] {z-index:2;pointer-events:none}
-.service-card > .service-preview { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .2s ease; }
+[data-name="Card"][data-preview]:not(:has(.show-description)) { background-color:#75162e; }
+.service-card > :is(.service-poster,.service-preview) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit; pointer-events:none; }
+.service-card > .service-preview { opacity:0; transition:opacity .2s ease; }
 .service-card > .service-preview.is-ready { opacity:1; }
 @media (prefers-reduced-motion:reduce) { .service-card > .service-preview { transition:none; } }
 
