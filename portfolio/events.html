@@ -1,6 +1,24 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Мероприятия · Василина</title><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="gallery.css"></head>
-<body class="events"><main id="app"><header><a href="/#portfolio">‹ Назад к портфолио</a><h1>Мероприятия</h1></header>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Мероприятия · Василина</title><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="gallery.css?v=20261205"><link rel="stylesheet" href="../preloader.css?v=20261205"><script src="../preloader.js?v=20261205" defer></script></head>
+<body class="events">
+<div class="vas-preloader" data-vas-preloader hidden style="display:none" role="status">
+  <div class="vas-preloader__content">
+    <img class="vas-preloader__art" src="../assets/preloader-hamsters.svg" width="661" height="650" alt="" fetchpriority="high">
+    <p class="vas-preloader__message">Красота требует пару секунд…</p>
+  </div>
+</div>
+<script>
+  (() => {
+    const loader = document.querySelector('[data-vas-preloader]');
+    window.vasPreloaderStartedAt = performance.now();
+    loader.hidden = false;
+    window.vasPreloaderFallback = setTimeout(() => {
+      loader.remove();
+      document.querySelector('main')?.removeAttribute('inert');
+    }, 9000);
+  })();
+</script>
+<main id="app"><header><a href="/#portfolio">‹ Назад к портфолио</a><h1>Мероприятия</h1></header>
 <section aria-label="Галерея работ"><div class="stage"><div class="rail"></div></div>
 <p class="caption" aria-live="polite"></p><div class="controls"><button class="prev" aria-label="Предыдущий слайд">‹</button><div class="dots"></div><button class="next" aria-label="Следующий слайд">›</button></div></section></main><template id="events-media">
 <video width="720" height="1280" data-title="Видео" controls playsinline preload="none" poster="../assets/events/film-1.webp" src="../assets/events/film-1.mp4"></video>
@@ -13,4 +31,4 @@
 <video width="1280" height="720" data-title="Иоанн и Дария" controls playsinline preload="none" poster="../assets/events/film-8.webp" src="../assets/events/film-8.mp4"></video>
 <video width="720" height="1280" data-title="Бэкстейдж" controls playsinline preload="none" poster="../assets/events/film-9.webp" src="../assets/events/film-9.mp4"></video>
 <video width="1280" height="720" data-title="Крещение" controls playsinline preload="none" poster="../assets/events/film-10.webp" src="../assets/events/film-10.mp4"></video>
-</template><script src="gallery.js"></script></body></html>
+</template><script src="gallery.js?v=20261205"></script></body></html>
