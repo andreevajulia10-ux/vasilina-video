@@ -117,7 +117,7 @@ carousel('23:519','2:291','2:286');
 carousel('26:101','26:145','26:149');
 carousel('141:632','71:272','71:275');
 carousel('150:219','150:240','150:243');
-const serviceVideoObserver = new IntersectionObserver(entries => {
+function togglePreviewPlayback(entries) {
   for (const { target, isIntersecting } of entries) {
     if (isIntersecting) {
       target.muted = true;
@@ -126,8 +126,10 @@ const serviceVideoObserver = new IntersectionObserver(entries => {
       target.pause();
     }
   }
-});
-document.querySelectorAll('.film-launch video[data-autoplay]').forEach(video => serviceVideoObserver.observe(video));
+}
+const serviceVideoObserver = new IntersectionObserver(togglePreviewPlayback, { rootMargin:'180px 0px' });
+const filmPreviewObserver = new IntersectionObserver(togglePreviewPlayback);
+document.querySelectorAll('.film-launch video[data-autoplay]').forEach(video => filmPreviewObserver.observe(video));
 function wireServiceCards(section, templateId) {
   const fronts = section.querySelectorAll('[data-name="Card"]');
   const designs = document.getElementById(templateId).content.querySelectorAll('[data-name="Card"]');
@@ -147,6 +149,8 @@ function wireServiceCards(section, templateId) {
     const media = card.dataset.preview;
     if (media) {
       const video = document.getElementById('preview-' + media).content.firstElementChild.cloneNode(true);
+      const coverSource = video.getAttribute('poster');
+      video.removeAttribute('poster');
       video.muted = true;
       const revealVideo = () => video.classList.add('is-ready');
       video.addEventListener('loadeddata', revealVideo, { once:true });
@@ -156,6 +160,16 @@ function wireServiceCards(section, templateId) {
       }, { once:true });
       if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) revealVideo();
       card.prepend(video);
+      if (coverSource) {
+        const poster = new Image();
+        poster.className = 'service-poster';
+        poster.alt = '';
+        poster.loading = 'lazy';
+        poster.decoding = 'async';
+        poster.addEventListener('error', () => poster.remove(), { once:true });
+        poster.src = coverSource;
+        card.prepend(poster);
+      }
       serviceVideoObserver.observe(video);
     }
     const detail = designs[index].cloneNode(true);
