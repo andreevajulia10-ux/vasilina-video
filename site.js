@@ -4,6 +4,20 @@ const content = document.querySelector('#dialog-content');
 const mobileView = matchMedia('(max-width:767px)');
 const labels = ['Обо мне','Портфолио','Услуги','Отзывы'];
 const destinations = [['2:75','2:138','26:77','2:479'],['69:86','69:169','71:268','150:100']];
+const heroVideos = document.querySelectorAll('.hero-reel[data-autoplay]');
+function syncResponsiveAutoplay() {
+  const activeLayout = mobileView.matches ? document.querySelector('#mobile') : document.querySelector('#desktop');
+  heroVideos.forEach(video => {
+    if (activeLayout.contains(video)) {
+      video.muted = true;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  });
+}
+syncResponsiveAutoplay();
+mobileView.addEventListener?.('change', syncResponsiveAutoplay);
 function fitLayout() {
   const width = document.documentElement.clientWidth;
   document.querySelector('#desktop').style.zoom = width / 1536;
@@ -106,12 +120,14 @@ carousel('150:219','150:240','150:243');
 const serviceVideoObserver = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
     if (isIntersecting) {
+      target.muted = true;
       target.play().catch(() => {});
     } else {
       target.pause();
     }
   }
 });
+document.querySelectorAll('.film-launch video[data-autoplay]').forEach(video => serviceVideoObserver.observe(video));
 function wireServiceCards(section, templateId) {
   const fronts = section.querySelectorAll('[data-name="Card"]');
   const designs = document.getElementById(templateId).content.querySelectorAll('[data-name="Card"]');
@@ -132,6 +148,13 @@ function wireServiceCards(section, templateId) {
     if (media) {
       const video = document.getElementById('preview-' + media).content.firstElementChild.cloneNode(true);
       video.muted = true;
+      const revealVideo = () => video.classList.add('is-ready');
+      video.addEventListener('loadeddata', revealVideo, { once:true });
+      video.addEventListener('error', () => {
+        serviceVideoObserver.unobserve(video);
+        video.remove();
+      }, { once:true });
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) revealVideo();
       card.prepend(video);
       serviceVideoObserver.observe(video);
     }

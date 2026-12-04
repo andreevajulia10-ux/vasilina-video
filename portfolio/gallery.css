@@ -88,6 +88,8 @@ section{--card:clamp(120px,22vw,220px);flex:1;display:flex;flex-direction:column
 }
 
 :is(.weddings,.advertising,.events) .frame:has(video), :is(.weddings,.advertising,.events) .frame:has(.film-start) { position:relative; }
+:is(.weddings,.advertising,.events) .frame:has(video:not([poster])) { background:#abc7f1; }
+:is(.weddings,.advertising,.events) .frame:not(.media-ready) video:not([poster]) { opacity:0; }
 .film-start { position:absolute; inset:0; width:100%; border:0; background:rgba(0,0,0,.15); color:white; font-size:2.5rem; cursor:pointer; }
 .film-start[hidden] { display:none; }
 .film-screen { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:black; }

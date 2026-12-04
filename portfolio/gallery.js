@@ -18,6 +18,7 @@ function select(index) {
     slide.style.setProperty('--scale', offset === 0 ? 1 : 0.85);
     const video = slide.querySelector('video');
     if (video && i !== active) video.pause();
+    else if (video && !video.hasAttribute('poster')) video.preload = 'metadata';
     slide.classList.toggle('active', i === active);
     slide.classList.toggle('outside', Math.abs(offset) > 2);
     dots.children[i].setAttribute('aria-current', String(i === active));
@@ -95,7 +96,12 @@ items.forEach((type,i)=>{
     const item = media[i].cloneNode(true);
     frame.style.setProperty('--ratio', item.width / item.height);
     frame.append(item);
-    if (item.tagName === 'VIDEO') enableFilmFullscreen(item, frame, i);
+    if (item.tagName === 'VIDEO') {
+      if (!item.hasAttribute('poster')) {
+        item.addEventListener('loadeddata', () => frame.classList.add('media-ready'), { once:true });
+      }
+      enableFilmFullscreen(item, frame, i);
+    }
   } else {
     frame.append(label);
   }
