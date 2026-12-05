@@ -5,7 +5,7 @@
   if (!overlay || getComputedStyle(overlay).display === 'none') return;
 
   const minimumDisplayMs = 450;
-  const maximumWaitMs = 8000;
+  const maximumWaitMs = 4500;
   const startedAt = window.vasPreloaderStartedAt ?? performance.now();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const imageLoads = new Map();
@@ -32,11 +32,8 @@
     pending.signal.addEventListener('abort', finish, { once: true });
   });
 
-  const decodeImage = async (image, firstScreen) => {
-    if (image.loading === 'lazy') {
-      if (!firstScreen && image.fetchPriority === 'auto') image.fetchPriority = 'low';
-      image.loading = 'eager';
-    }
+  const decodeImage = async image => {
+    if (image.loading === 'lazy') image.loading = 'eager';
     if (!image.complete) await settleAfter(image, 'load');
     if (pending.signal.aborted || !image.naturalWidth) return;
     if (typeof image.decode === 'function') {
@@ -48,32 +45,15 @@
     }
   };
 
-  const loadImage = (source, firstScreen) => {
+  const loadImage = source => {
     const absoluteSource = new URL(source, document.baseURI).href;
     if (!imageLoads.has(absoluteSource)) {
       const image = new Image();
       image.decoding = 'async';
-      if (!firstScreen) image.fetchPriority = 'low';
       image.src = absoluteSource;
-      imageLoads.set(absoluteSource, decodeImage(image, firstScreen));
+      imageLoads.set(absoluteSource, decodeImage(image));
     }
     return imageLoads.get(absoluteSource);
-  };
-
-  const waitForFirstFrame = video => {
-    if (video.error || video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) return Promise.resolve();
-    return settleAfter(video, 'loadeddata');
-  };
-
-  const waitForVideo = (video, firstScreen) => {
-    const poster = video.getAttribute('poster');
-    const waits = [];
-    if (poster) waits.push(loadImage(poster, firstScreen));
-    if (firstScreen && video.matches('[data-autoplay], .service-preview, .blog-phone-video')) {
-      // These previews already start when their playback handlers see them.
-      waits.push(waitForFirstFrame(video));
-    }
-    return Promise.allSettled(waits);
   };
 
   const firstScreenMedia = candidates => {
@@ -105,11 +85,14 @@
     });
   };
 
-  const waitForMedia = (element, firstScreen) => {
-    if (element instanceof HTMLImageElement) return decodeImage(element, firstScreen);
-    if (element instanceof HTMLVideoElement) return waitForVideo(element, firstScreen);
+  const waitForMedia = element => {
+    if (element instanceof HTMLImageElement) return decodeImage(element);
+    if (element instanceof HTMLVideoElement) {
+      const poster = element.getAttribute('poster');
+      return poster ? loadImage(poster) : undefined;
+    }
     const urls = Array.from(getComputedStyle(element).backgroundImage.matchAll(/url\("(.*?)"\)/g), match => match[1]);
-    return Promise.allSettled(urls.map(url => loadImage(url, firstScreen)));
+    return Promise.allSettled(urls.map(loadImage));
   };
 
   const delay = duration => new Promise(resolve => setTimeout(resolve, duration));
@@ -121,6 +104,7 @@
     if (main) main.inert = false;
     if (!overlay.isConnected) return;
     overlay.classList.add('vas-preloader--leaving');
+    document.dispatchEvent(new Event('vas-preloader-ready'));
 
     const finish = () => overlay.remove();
     if (reducedMotion.matches) {
@@ -140,14 +124,9 @@
     const layout = Array.from(main?.children ?? []).find(element => getComputedStyle(element).display !== 'none');
     const media = Array.from(layout?.querySelectorAll('img, video, [data-vas-preloader-background]') ?? [])
       .filter(element => element.getClientRects().length && getComputedStyle(element).visibility === 'visible');
-    const visible = new Set(await firstScreenMedia(media));
+    const visible = await firstScreenMedia(media);
     if (pending.signal.aborted) return;
-    const first = media.filter(element => visible.has(element));
-    const rest = media.filter(element => !visible.has(element));
-    await Promise.allSettled([
-      ...first.map(element => waitForMedia(element, true)),
-      ...rest.map(element => waitForMedia(element, false))
-    ]);
+    await Promise.allSettled(visible.map(waitForMedia));
     await delay(Math.max(0, minimumDisplayMs - (performance.now() - startedAt)));
     if (!pending.signal.aborted) removeOverlay();
   };

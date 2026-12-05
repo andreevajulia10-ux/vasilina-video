@@ -115,11 +115,18 @@ function togglePreviewPlayback(entries) {
 }
 const serviceVideoObserver = new IntersectionObserver(togglePreviewPlayback, { rootMargin:'180px 0px' });
 const viewportPreviewObserver = new IntersectionObserver(togglePreviewPlayback);
-document.querySelectorAll('.hero-reel[data-autoplay]').forEach(video => {
-  video.addEventListener('playing', () => video.classList.add('is-ready'), { once:true });
-  video.addEventListener('error', () => video.classList.remove('is-ready'), { once:true });
-  viewportPreviewObserver.observe(video);
-});
+function observeHeroReels() {
+  document.querySelectorAll('.hero-reel[data-autoplay]').forEach(video => {
+    video.addEventListener('playing', () => video.classList.add('is-ready'), { once:true });
+    video.addEventListener('error', () => video.classList.remove('is-ready'), { once:true });
+    viewportPreviewObserver.observe(video);
+  });
+}
+if (document.querySelector('[data-vas-preloader]')?.getClientRects().length) {
+  document.addEventListener('vas-preloader-ready', observeHeroReels, { once:true });
+} else {
+  observeHeroReels();
+}
 document.querySelectorAll('.film-launch video[data-autoplay]').forEach(video => viewportPreviewObserver.observe(video));
 function wireServiceCards(section, templateId) {
   const fronts = section.querySelectorAll('[data-name="Card"]');
