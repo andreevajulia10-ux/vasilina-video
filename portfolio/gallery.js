@@ -6,10 +6,13 @@ const caption = document.querySelector('.caption');
 const tones = ['#d6cace','#c5cbd3','#ded5cf','#bfcfe2','#ded0d5'];
 const media = document.querySelector("#wedding-media, #advertising-media, #events-media")?.content.children;
 const items = media ? Array.from(media, el => el.dataset.title || (el.tagName === "VIDEO" ? "Юрий и Дарья" : "Фото")) : ['Фото','Видео','Фото','Фото','Видео','Фото','Видео','Фото','Фото','Видео'];
+const isWeddingGallery = document.body.classList.contains('weddings');
+const mobileDotCount = 7;
 let active = document.body.classList.contains('events') ? 2 : 3;
 
 function select(index) {
   active = Math.max(0, Math.min(items.length - 1, index));
+  const firstMobileDot = Math.max(0, Math.min(active - Math.floor(mobileDotCount / 2), items.length - mobileDotCount));
   rail.style.setProperty('--rail-shift', (-active * 100/items.length)+'%');
   Array.from(rail.children).forEach((slide, i) => {
     const offset = active - i;
@@ -21,7 +24,11 @@ function select(index) {
     else if (video && !video.hasAttribute('poster')) video.preload = 'metadata';
     slide.classList.toggle('active', i === active);
     slide.classList.toggle('outside', Math.abs(offset) > 2);
-    dots.children[i].setAttribute('aria-current', String(i === active));
+    const dot = dots.children[i];
+    dot.setAttribute('aria-current', String(i === active));
+    if (isWeddingGallery) {
+      dot.classList.toggle('is-nearby', i >= firstMobileDot && i < firstMobileDot + mobileDotCount);
+    }
   });
   caption.textContent = items[active]+' · '+(active+1)+' из '+items.length;
   prev.disabled = active===0;
