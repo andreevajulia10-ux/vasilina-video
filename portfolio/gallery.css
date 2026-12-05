@@ -122,6 +122,10 @@ section{--card:clamp(120px,22vw,220px);flex:1;display:flex;flex-direction:column
   }
   .dots button::before { width:min(9px,calc(100% - 2px)); height:9px; }
   :is(.weddings,.advertising,.events) .dots button[aria-current=true] { flex:0 0 22px; }
+  .weddings .dots button:not(.is-nearby) { display:none; }
+  .weddings .dots button,
+  .weddings .dots button[aria-current=true] { flex:0 1 26px; min-width:24px; }
+  .weddings .dots button[aria-current=true]::before { width:22px; }
 }
 
 :is(.weddings,.advertising,.events) .frame:has(video), :is(.weddings,.advertising,.events) .frame:has(.film-start) { position:relative; }
