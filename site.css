@@ -16,7 +16,7 @@ article>div:first-child{height:auto}
 .track{max-width:100%;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .track>[data-name=Card],.track>[data-name=card]{scroll-snap-align:start}
-#mobile .mobile-service-track {
+#mobile :is(.mobile-service-track,.mobile-review-track) {
   width:100%;
   overflow-y:hidden;
   overscroll-behavior-x:contain;
@@ -292,7 +292,9 @@ dialog:has(.first-film-player) { width:100vw; height:100dvh; max-width:none; max
 .review-full { display:block; width:auto; height:auto; max-width:90vw; max-height:80dvh; object-fit:contain; }
 dialog:has(.review-full) { padding:42px 10px 10px; }
 
-.review-pages { height:100%; display:grid; grid-template-rows:minmax(0,1fr) 44px; border-radius:inherit; overflow:hidden; background:#0b0b0b; touch-action:pan-y; }
+.review-pages { height:100%; display:grid; grid-template-rows:minmax(0,1fr) 44px; border-radius:inherit; overflow:hidden; background:#0b0b0b; }
+#desktop .review-pages { touch-action:pan-y; }
+#mobile :is(.review-pages,.review-preview) { overflow:clip; }
 .review-pages .review-preview { min-height:0; border-radius:0; }
 .review-pages .review-preview[hidden] { display:none; }
 .review-pages .review-preview img { object-fit:contain; }
