@@ -82,9 +82,46 @@ section{--card:clamp(120px,22vw,220px);flex:1;display:flex;flex-direction:column
 :is(.weddings,.advertising,.events) .controls { max-width:98vw; }
 :is(.weddings,.advertising,.events) .dots button { width:clamp(6px,2.4vw,18px); }
 :is(.weddings,.advertising,.events) .dots button[aria-current=true]:before { width:100%; }
-@media(max-width:767px) {
-  :is(.weddings,.advertising,.events) section { --card:96vw; }
-  :is(.weddings,.advertising,.events) .stage { height:70svh; }
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:540px) {
+  body { display:block; min-height:100svh; overflow-x:hidden; overflow-y:auto; }
+  main { height:100svh; min-height:270px; }
+  section {
+    --card:96vw;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto auto;
+    justify-items:center;
+    min-height:0;
+    padding:clamp(6px,3svh,20px) 0 calc(12px + env(safe-area-inset-bottom));
+  }
+  :is(.weddings,.advertising,.events) .stage {
+    height:100%;
+    max-height:70svh;
+    min-height:0;
+    container-type:size;
+  }
+  :is(.weddings,.advertising,.events) .stage .frame {
+    width:min(var(--card),calc(100cqh * var(--ratio)));
+  }
+  .caption {
+    margin:8px 0 12px;
+    text-align:center;
+    font-size:clamp(16px,5.4vw,20px);
+  }
+  :is(.weddings,.advertising,.events) .controls {
+    width:min(calc(100% - 32px),308px);
+    min-height:57px;
+    justify-content:space-between;
+    padding:2px 10px;
+  }
+  .prev,.next { flex:0 0 44px; height:44px; }
+  .dots { flex:1; min-width:0; justify-content:center; }
+  :is(.weddings,.advertising,.events) .dots button {
+    flex:0 1 22px;
+    min-width:0;
+  }
+  .dots button::before { width:min(9px,calc(100% - 2px)); height:9px; }
+  :is(.weddings,.advertising,.events) .dots button[aria-current=true] { flex:0 0 22px; }
 }
 
 :is(.weddings,.advertising,.events) .frame:has(video), :is(.weddings,.advertising,.events) .frame:has(.film-start) { position:relative; }
