@@ -210,6 +210,11 @@ html:has(.navigation-dialog[open]) { overflow: hidden }
 #mobile [data-node-id="68:39"] { gap:0 }
 #mobile [data-node-id="68:40"] { margin-bottom:-4px }
 #mobile [data-node-id="68:43"] p { color:white }
+.mobile-hero-booking { order:1 }
+/* The mobile layout scales with width. Move booking ahead of the reel when it would sit below the fold. */
+@media (max-width:767px) and (min-aspect-ratio:45/100) {
+  .mobile-hero-booking { order:0; min-height:52px }
+}
 #mobile [data-node-id="72:997"] { left:231px; top:10px; width:191.544px; height:193.7px }
 #mobile [data-node-id="72:997"] [data-name="Image"] { width:139.652px; height:144.922px }
 #mobile [data-node-id="72:1002"] { left:287px; top:688px; pointer-events:none }
