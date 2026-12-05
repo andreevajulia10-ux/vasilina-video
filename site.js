@@ -4,20 +4,6 @@ const content = document.querySelector('#dialog-content');
 const mobileView = matchMedia('(max-width:767px)');
 const labels = ['Обо мне','Портфолио','Услуги','Отзывы'];
 const destinations = [['2:75','2:138','26:77','2:479'],['69:86','69:169','71:268','150:100']];
-const heroVideos = document.querySelectorAll('.hero-reel[data-autoplay]');
-function syncResponsiveAutoplay() {
-  const activeLayout = mobileView.matches ? document.querySelector('#mobile') : document.querySelector('#desktop');
-  heroVideos.forEach(video => {
-    if (activeLayout.contains(video)) {
-      video.muted = true;
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  });
-}
-syncResponsiveAutoplay();
-mobileView.addEventListener?.('change', syncResponsiveAutoplay);
 function fitLayout() {
   const width = document.documentElement.clientWidth;
   document.querySelector('#desktop').style.zoom = width / 1536;
@@ -128,8 +114,13 @@ function togglePreviewPlayback(entries) {
   }
 }
 const serviceVideoObserver = new IntersectionObserver(togglePreviewPlayback, { rootMargin:'180px 0px' });
-const filmPreviewObserver = new IntersectionObserver(togglePreviewPlayback);
-document.querySelectorAll('.film-launch video[data-autoplay]').forEach(video => filmPreviewObserver.observe(video));
+const viewportPreviewObserver = new IntersectionObserver(togglePreviewPlayback);
+document.querySelectorAll('.hero-reel[data-autoplay]').forEach(video => {
+  video.addEventListener('playing', () => video.classList.add('is-ready'), { once:true });
+  video.addEventListener('error', () => video.classList.remove('is-ready'), { once:true });
+  viewportPreviewObserver.observe(video);
+});
+document.querySelectorAll('.film-launch video[data-autoplay]').forEach(video => viewportPreviewObserver.observe(video));
 function wireServiceCards(section, templateId) {
   const fronts = section.querySelectorAll('[data-name="Card"]');
   const designs = document.getElementById(templateId).content.querySelectorAll('[data-name="Card"]');

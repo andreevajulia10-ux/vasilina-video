@@ -184,8 +184,7 @@ html:has(.navigation-dialog[open]) { overflow: hidden }
   .contact-dialog .close {top:calc(18px + env(safe-area-inset-top));right:20px;width:46px;height:46px}
 }
 
-.hero-reel { display:block; width:100%; height:100%; border-radius:inherit; object-fit:cover; background:#211b1d }
-.hero-reel:fullscreen { object-fit:contain }
+.hero-reel-frame { background-color:#211b1d }
 [data-node-id="72:997"] { pointer-events:none }
 
 #desktop [data-node-id="2:10"] { height:949px }
@@ -279,10 +278,11 @@ dialog:has(.first-film-player) { width:100vw; height:100dvh; max-width:none; max
 #mobile [data-node-id="69:171"] {height:400px;background:linear-gradient(transparent, rgb(0 0 0 / 60%) 76%),url("assets/portfolio-camera.webp") center / cover}
 #mobile [data-node-id="69:177"] {z-index:2;pointer-events:none}
 [data-name="Card"][data-preview]:not(:has(.show-description)) { background-color:#75162e; }
+.hero-reel-frame > :is(.hero-reel-cover,.hero-reel),
 .service-card > :is(.service-poster,.service-preview) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit; pointer-events:none; }
-.service-card > .service-preview { opacity:0; transition:opacity .2s ease; }
-.service-card > .service-preview.is-ready { opacity:1; }
-@media (prefers-reduced-motion:reduce) { .service-card > .service-preview { transition:none; } }
+:is(.hero-reel,.service-preview) { opacity:0; transition:opacity .2s ease; }
+:is(.hero-reel,.service-preview).is-ready { opacity:1; }
+@media (prefers-reduced-motion:reduce) { :is(.hero-reel,.service-preview) { transition:none; } }
 
 .review-avatar { display:block; width:100%; height:100%; border-radius:inherit; object-fit:cover; }
 .review-preview { display:block; width:100%; height:100%; padding:0; border:0; border-radius:inherit; overflow:hidden; background:transparent; cursor:zoom-in; }
