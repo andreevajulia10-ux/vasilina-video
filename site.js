@@ -288,8 +288,6 @@ document.querySelectorAll('.review-pages').forEach(group => {
   const slides = Array.from(group.querySelectorAll('.review-preview'));
   const counter = group.querySelector('output');
   let current = 0;
-  let start;
-  let swiped = false;
   function turn(step) {
     slides[current].hidden = true;
     current = (current + step + slides.length) % slides.length;
@@ -298,6 +296,10 @@ document.querySelectorAll('.review-pages').forEach(group => {
   }
   group.querySelector('.review-prev').onclick = () => turn(-1);
   group.querySelector('.review-next').onclick = () => turn(1);
+  // On mobile, the whole review row owns the horizontal gesture.
+  if (!group.closest('#desktop')) return;
+  let start;
+  let swiped = false;
   group.addEventListener('pointerdown', e => {
     swiped = false;
     if (e.pointerType === 'touch' && e.target.closest('.review-preview')) start = e.clientX;
